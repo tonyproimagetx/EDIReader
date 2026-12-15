@@ -1,0 +1,29 @@
+# Real claim files must never be committed (patient data).
+# Only the synthetic files in samples/ are allowed.
+*.edi
+*.835
+*.837
+*.x12
+*.dat
+*.era
+!samples/sample-835.edi
+!samples/sample-837P.edi
+
+# Exports made from the app
+*.csv
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor, tool and OS files
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.bak
+*.tmp
