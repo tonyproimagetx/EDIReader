@@ -6,7 +6,7 @@
  *    written to localStorage, sessionStorage, IndexedDB, cookies or the Cache API.
  *  - File contents are never sent anywhere. The only network call is the NPPES lookup,
  *    which sends a 10-digit provider NPI to the local server and nothing else.
- *  - The only way data reaches disk is a button the user presses: Export CSV or Print.
+ *  - The only way data reaches disk is a button the user presses: Export CSV.
  */
 (function () {
   'use strict';
@@ -311,7 +311,6 @@
       '<div class="chead">' +
         '<div><h2>' + esc(personName(c.patient) || 'Unknown patient') + '</h2>' +
         '<p>Account ' + esc(c.pcn) + ' · ' + esc(c.practice.name) + ' · ' + (is835 ? 'from 835 remittance' : 'from 837P claim') + '</p></div>' +
-        '<div class="sp noprint"><button class="btn light" data-act="print">Print form</button></div>' +
       '</div>' +
       (is835 ? '<div class="notice noprint">This form is rebuilt from a remittance. An 835 does not carry diagnoses, patient address, date of birth, or referring provider, so those boxes are shaded <i class="i-na"></i> and left blank. Load the matching 837P to see them filled.</div>' : '') +
       hcfa(c) +
@@ -800,7 +799,6 @@
     if (act === 'open') $('#file').click();
     else if (act === 's835') sample('835');
     else if (act === 's837') sample('837');
-    else if (act === 'print') window.print();
   });
 
   // Hover / keyboard-focus details for boxes that carry more than the form shows.
